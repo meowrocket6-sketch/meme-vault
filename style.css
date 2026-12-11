@@ -1,0 +1,46 @@
+:root{--bg:#0f1115;--card:#171a21;--line:#262a33;--text:#e8eaed;--muted:#9aa0a6;--accent:#4c8dff;--chip:#1f232b;--chipon:#e8eaed;--chipontext:#0f1115;--radius:14px}
+@media (prefers-color-scheme: light){:root{--bg:#f6f7f9;--card:#fff;--line:#e3e5e8;--text:#15171a;--muted:#5f6368;--accent:#1a5fd6;--chip:#eceef1;--chipon:#15171a;--chipontext:#fff}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
+.bar{display:flex;align-items:baseline;justify-content:space-between;gap:8px;max-width:1280px;margin:0 auto}
+h1{font-size:20px;margin:0;letter-spacing:-.01em}
+.muted{color:var(--muted);font-size:13px}
+.center{text-align:center}
+.searchrow,.chips,.sortrow{max-width:1280px;margin:8px auto 0}
+#q{width:100%;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);outline:none}
+#q:focus{border-color:var(--accent)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:0;border-radius:999px;padding:6px 11px;background:var(--chip);color:var(--text);font-size:13px;white-space:nowrap;cursor:pointer}
+.chip b{font-weight:600;opacity:.6;margin-left:4px}
+.chip.on{background:var(--chipon);color:var(--chipontext)}
+.chip.zero{opacity:.45}
+.sortrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:flex;background:var(--chip);border-radius:10px;padding:2px}
+.seg button{border:0;background:none;color:var(--text);padding:6px 10px;border-radius:8px;font-size:13px;cursor:pointer}
+.seg button.on{background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.25);font-weight:600}
+button.ghost{border:1px solid var(--line);background:none;color:var(--text);border-radius:10px;padding:6px 10px;font-size:13px;cursor:pointer}
+main{max-width:1280px;margin:0 auto;padding:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:180px}
+.card.hl{outline:2px solid var(--accent)}
+.vid{position:relative;background:#000;aspect-ratio:9/12;max-height:70vh}
+.vid video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cap{margin:0;white-space:pre-line;word-break:break-word}
+.cap.none{color:var(--muted);font-style:italic}
+.meta{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px}
+.cat{font-size:12px;font-weight:600}
+.tags{font-size:12px;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.actions button,.actions a{font:inherit;font-size:13px;text-decoration:none;border-radius:9px;padding:7px 10px;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer;display:inline-flex;align-items:center}
+.actions .share{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.actions .share[disabled]{opacity:.7}
+#pinned{margin-bottom:16px}
+#pinned .pinbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+#pinned .card{max-width:520px;margin:0 auto}
+#sentinel{height:1px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--chipon);color:var(--chipontext);padding:8px 14px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.2s}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
